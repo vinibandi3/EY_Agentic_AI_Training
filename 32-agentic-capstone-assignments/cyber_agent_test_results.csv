@@ -1,0 +1,97 @@
+id,query,expected_rag,expected_cve,actual_rag,actual_cve,expected_workflow,actual_workflow,route_match,elapsed_sec,status,error,rag_output,cve_output,final_report
+1,How do I disable SMBv1 according to the CIS benchmark?,True,False,True,False,Planner -> Retrieval -> Validation -> Report,Planner -> Retrieval -> Validation -> Report,True,125.32,SUCCESS,,"According to the CIS benchmark, to disable SMBv1 you should set the minimum SMB version to SMB2 on both the SMB client and server. Specifically:
+
+1. Enable the policy ""Mandate the minimum version of SMB"" under Lanman Workstation and set it to SMB2.
+2. Enable the policy ""Mandate the minimum version of SMB"" under Lanman Server and set it to SMB2.
+
+These policies are found in Group Policy under:
+- Computer Configuration \ Administrative Templates \ Network \ Lanman Workstation \ Mandate the minimum version of SMB
+- Computer Configuration \ Administrative Templates \ Network \ Lanman Server \ Mandate the minimum version of SMB
+
+Setting the minimum SMB version to SMB2 prevents SMBv1 connections.
+
+Optionally, you can also disable the SMBv1 protocol feature explicitly using PowerShell:
+```powershell
+Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -NoRestart
+```
+
+Let me know if you want the exact registry values or a deployment script for these settings.",,"To disable SMBv1 according to the CIS benchmark, you should configure the minimum SMB version to SMB2 on both the SMB client and server by enabling the following Group Policy settings:
+
+1. **Lanman Workstation**:  
+   - Path: Computer Configuration \ Administrative Templates \ Network \ Lanman Workstation \ Mandate the minimum version of SMB  
+   - Set this policy to **Enabled** and specify **SMB2** as the minimum version.
+
+2. **Lanman Server**:  
+   - Path: Computer Configuration \ Administrative Templates \ Network \ Lanman Server \ Mandate the minimum version of SMB  
+   - Set this policy to **Enabled** and specify **SMB2** as the minimum version.
+
+This configuration prevents SMBv1 connections by enforcing SMB2 or higher.
+
+Additionally, you can explicitly disable the SMBv1 protocol feature using PowerShell:
+
+```powershell
+Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -NoRestart
+```
+
+If you need the exact registry keys or a deployment script to apply these settings, please let me know."
+2,What does CIS recommend for Windows password policies?,True,False,True,False,Planner -> Retrieval -> Validation -> Report,Planner -> Retrieval -> Validation -> Report,True,139.2,SUCCESS,,"The CIS recommends the following Windows password policies:
+
+Password Policy:
+- Enforce password history: 24 or more passwords remembered
+- Maximum password age: 365 or fewer days (not 0)
+- Minimum password age: 1 or more day
+- Minimum password length: 14 or more characters
+- Password must meet complexity requirements: Enabled
+- Relax minimum password length limits: Enabled
+- Store passwords using reversible encryption: Disabled
+
+Account Lockout Policy:
+- Account lockout duration: 15 or more minutes
+- Account lockout threshold: 5 or fewer invalid logon attempts (not 0)
+- Allow Administrator account lockout: Enabled
+- Reset account lockout counter after: 15 or more minutes
+
+Other related settings:
+- Guest account status: Disabled
+- Turn off picture password sign-in: Enabled
+- Turn on convenience PIN sign-in: Disabled
+- Do not display the password reveal button: Enabled
+- Prevent use of security questions for local accounts: Enabled
+- WDigest Authentication: Disabled
+- Do not allow passwords to be saved: Enabled
+
+These settings can be configured via Group Policy Management for domain-joined systems or secpol.msc for standalone systems under Account Policies. Let me know if you want a checklist or script for implementation.",,"The CIS recommends the following Windows password policies:
+
+Password Policy:
+- Enforce password history: 24 or more passwords remembered
+- Maximum password age: 365 or fewer days (not 0)
+- Minimum password age: 1 or more day
+- Minimum password length: 14 or more characters
+- Password must meet complexity requirements: Enabled
+- Relax minimum password length limits: Enabled
+- Store passwords using reversible encryption: Disabled
+
+Account Lockout Policy:
+- Account lockout duration: 15 or more minutes
+- Account lockout threshold: 5 or fewer invalid logon attempts (not 0)
+- Allow Administrator account lockout: Enabled
+- Reset account lockout counter after: 15 or more minutes
+
+Other related settings:
+- Guest account status: Disabled
+- Turn off picture password sign-in: Enabled
+- Turn on convenience PIN sign-in: Disabled
+- Do not display the password reveal button: Enabled
+- Prevent use of security questions for local accounts: Enabled
+- WDigest Authentication: Disabled
+- Do not allow passwords to be saved: Enabled
+
+These settings can be configured via Group Policy Management for domain-joined systems or secpol.msc for standalone systems under Account Policies. If you want, I can provide a checklist or script for implementation."
+3,Show the latest vulnerabilities affecting Windows SMB.,False,True,,,Planner -> Threat -> Validation -> Report,Planner -> Threat -> Validation -> Report,False,5.79,ERROR,"Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",,,
+4,List the latest critical CVEs for OpenSSL.,False,True,,,Planner -> Threat -> Validation -> Report,Planner -> Threat -> Validation -> Report,False,7.46,ERROR,"Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",,,
+5,How can I secure Windows SMB against recent attacks?,True,True,,,Planner -> Retrieval + Threat (Parallel) -> Validation -> Report,Planner -> Retrieval + Threat (Parallel) -> Validation -> Report,False,51.22,ERROR,"Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",,,
+6,Recommend CIS controls for Apache HTTP Server and include recent CVEs.,True,True,,,Planner -> Retrieval + Threat (Parallel) -> Validation -> Report,Planner -> Retrieval + Threat (Parallel) -> Validation -> Report,False,16.46,ERROR,"Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",,,
+7,How should I harden OpenSSH based on CIS recommendations and current vulnerabilities?,True,True,,,Planner -> Retrieval + Threat (Parallel) -> Validation -> Report,Planner -> Retrieval + Threat (Parallel) -> Validation -> Report,False,6.97,ERROR,"Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",,,
+8,Explain how to secure Remote Desktop Protocol (RDP) and identify any known vulnerabilities.,True,True,,,Planner -> Retrieval + Threat (Parallel) -> Validation -> Report,Planner -> Retrieval + Threat (Parallel) -> Validation -> Report,False,2.33,ERROR,"Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",,,
+9,"What CIS recommendations exist for Windows Firewall, and are there any recent Windows Firewall-related CVEs?",True,True,,,Planner -> Retrieval + Threat (Parallel) -> Validation -> Report,Planner -> Retrieval + Threat (Parallel) -> Validation -> Report,False,2.32,ERROR,"Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",,,
+10,Prepare a security assessment for Microsoft Exchange Server including CIS guidance and the latest vulnerabilities.,True,True,,,Planner -> Retrieval + Threat (Parallel) -> Validation -> Report,Planner -> Retrieval + Threat (Parallel) -> Validation -> Report,False,6.55,ERROR,"Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'}}",,,
